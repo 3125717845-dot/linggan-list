@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7f9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="灵感 List">
+  <meta name="description" content="按项目安排任务，记录灵感与每日进展。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-512.png">
+  <link rel="icon" href="icon-512.png">
+  <link rel="stylesheet" href="vendor/lucide.css">
+  <link rel="stylesheet" href="styles.css">
+  <title>灵感 List</title>
+  <script src="workspace-core.js" defer></script>
+  <script src="task-groups.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div id="app" aria-busy="true"></div>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="editor-form">
+      <header class="sheet-heading"><h2 id="editor-title"></h2><button class="icon-button" type="button" data-action="close-editor" aria-label="关闭">×</button></header>
+      <label for="editor-name">名称</label>
+      <input id="editor-name" name="title" maxlength="100" required autocomplete="off">
+      <div id="editor-note-field" hidden>
+        <label for="editor-note">备注</label>
+        <textarea id="editor-note" name="note" maxlength="2000" rows="4" placeholder="选填"></textarea>
+      </div>
+      <input id="editor-kind" type="hidden" name="kind">
+      <input id="editor-id" type="hidden" name="id">
+      <input id="editor-project" type="hidden" name="projectId">
+      <input id="editor-goal" type="hidden" name="goalId">
+      <div class="dialog-actions">
+        <button class="button secondary" type="button" data-action="close-editor">取消</button>
+        <button class="button primary" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+  <input type="file" id="backup-file" accept="application/json,.json" hidden>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

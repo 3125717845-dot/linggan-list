@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; style-src 'self'; script-src 'self'">
+  <title>灵感 List</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="node_modules/lucide-static/font/lucide.css">
+  <script src="mobile/task-groups.js" defer></script>
+  <script src="renderer.js" defer></script>
+</head>
+<body>
+  <div id="app" aria-busy="true"></div>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="editor-form">
+      <h2 id="editor-title"></h2>
+      <label for="editor-name">名称</label>
+      <input id="editor-name" name="title" maxlength="100" required autocomplete="off">
+      <div id="editor-note-field">
+        <label for="editor-note">备注</label>
+        <textarea id="editor-note" name="note" maxlength="2000" rows="4" placeholder="选填"></textarea>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="button danger" id="remove-record" data-action="remove-edit">删除</button>
+        <button type="button" class="button secondary" data-action="cancel-edit">取消</button>
+        <button type="submit" class="button primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

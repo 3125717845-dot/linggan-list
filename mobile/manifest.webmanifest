@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "灵感 List · 项目计划",
+  "short_name": "灵感 List",
+  "description": "按项目安排任务，记录灵感与每日进展。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

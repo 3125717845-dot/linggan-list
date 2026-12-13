@@ -1,0 +1,20 @@
+/node_modules/
+/release/
+/tmp-preview/
+/.installer-smoke/
+/.workspace-data/
+/.verify-data/
+/.smoke-*/
+/.pin-check/
+/.review-check/
+/.completed-check/
+/.visibility-check/
+/.archive-check/
+/.delete-check/
+/.mobile-test-data/
+/.mobile-desktop-check/
+/.playwright-cli/
+
+# 临时生成的异常文件
+/({active
+/i.title)

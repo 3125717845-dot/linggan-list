@@ -1,0 +1,50 @@
+{
+  "name": "linggan-list",
+  "productName": "灵感 List",
+  "version": "0.1.0",
+  "private": true,
+  "description": "按项目安排工作的桌面计划本",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "mobile:preview": "node mobile/serve.cjs",
+    "dist:win": "electron-builder --win nsis --x64",
+    "pack:win": "electron-builder --dir --win --x64"
+  },
+  "dependencies": { "lucide-static": "1.77.0" },
+  "devDependencies": { "electron": "45.4.1", "electron-builder": "26.18.0" },
+  "build": {
+    "appId": "cn.mizhiwei.lingganlist",
+    "productName": "灵感 List",
+    "electronDist": "node_modules/electron/dist",
+    "directories": { "output": "release" },
+    "files": [
+      "index.html",
+      "main.cjs",
+      "preload.cjs",
+      "renderer.js",
+      "styles.css",
+      "workspace.cjs",
+      "window-pin.cjs",
+      "assets/linggan-list.ico",
+      "mobile/**",
+      "node_modules/lucide-static/**",
+      "package.json"
+    ],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "assets/linggan-list.ico",
+      "artifactName": "linggan-list-${version}-setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "灵感 List",
+      "uninstallDisplayName": "灵感 List"
+    }
+  }
+}
